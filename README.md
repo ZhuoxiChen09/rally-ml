@@ -1,40 +1,68 @@
 # Rally ML
-### Learn machine learning through tennis.
+
+Learn machine learning by arguing about tennis.
+
+### [▶ Play it in your browser](https://zhuoxichen09.github.io/rally-ml/)
+
+No sign-up, nothing to install, and no machine learning experience needed. Chapter 1 takes about 10 minutes.
+
+[![The Rally ML home page: "Every match tells a story", next to pixel art of two players on a clay court at sunset](docs/images/rally-ml-home.jpg)](https://zhuoxichen09.github.io/rally-ml/)
 
 > My roommate trusts the legend. I'm backing the next generation. What would the data say?
 
-## Why this exists
+## Where to click first
 
-As a tennis fan, I love every serve, every rally, and every winner. Watching the incredible skill and relentless grind on court, I keep turning to my roommate with the same question:
+1. [Pick your players](https://zhuoxichen09.github.io/rally-ml/#roster). There are eight, from Djokovic to Fonseca. Choose any two.
+2. [Play the forecast challenge](https://zhuoxichen09.github.io/rally-ml/#game). Decide which clues you could really know before the match, then put a number on who wins. Some of the clues are traps.
+3. [Read the lesson](https://zhuoxichen09.github.io/rally-ml/#chapter). Drag the slider from before the match to full time and watch what a model is allowed to know.
+4. [Replay a match 100 times](https://zhuoxichen09.github.io/rally-ml/#lab). Give your player a 65% chance and see how often they still lose.
 
-**“Who do you think will win?”**
+If you only have two minutes, go straight to the forecast challenge.
 
-Eventually, I wanted to see how far I could get with data. What could past matches tell us? How would we turn that information into a probability? And how would we know whether our predictions were any good?
+## Why I made this
 
-That curiosity became this little project. Through tennis examples and interactive experiments, I'll walk you through how we can model the game—and what happens when our models get it wrong.
+I love watching tennis, and I keep turning to my roommate with the same question: "Who do you think will win?"
 
-My roommate backs Novak Djokovic. I prefer João Fonseca. Their hypothetical matchup gives us a place to start.
+My roommate backs Novak Djokovic. I prefer João Fonseca. Eventually I wanted to see how far I could get with data. What could past matches tell us? How would we turn that into a probability? And how would we know whether our predictions were any good?
 
-## Status
+Rally ML is me working through those questions, including what happens when the models get it wrong.
 
-Chapter 1 is a working interactive website, in [`site/`](site/). It includes a choice of eight players, a three-match forecast challenge, a prediction-time slider, and a seeded 100-match simulator. Chapters 2–10 are planned.
+## What's coming
 
-There is no trained matchup model. The forecasts and simulations are synthetic. The one exception to synthetic numbers is a French Open scorecard shown as a discussion prompt, which the site labels as not independently verified. Any future numerical examples must be labeled as simulated or sourced.
+Chapter 1 is ready to play. The other nine are planned:
 
-- [Chapter 1: Before the First Serve](content/chapter-01.md)
-- [Full question-to-concept map](docs/curriculum.md)
+| | Chapter | What it's about |
+|---|---|---|
+| 1 | [Before the first serve](https://zhuoxichen09.github.io/rally-ml/#chapter) | Targets, features, uncertainty |
+| 2 | The perfect fit trap | Linear models, fitting, and generalization |
+| 3 | Keeping score on predictions | Loss functions, likelihood, and optimization |
+| 4 | Learning the game, not the noise | Overfitting, bias, variance, and noise |
+| 5 | Giving the model some restraint | Ridge, Lasso, and Elastic Net |
+| 6 | Turning a score into a probability | Logistic regression, odds, and the sigmoid |
+| 7 | A probability is not a promise | Log loss, Brier score, and calibration |
+| 8 | From forecast to action | Expected costs, thresholds, and decisions |
+| 9 | Predicting the next match honestly | Validation, temporal splits, and leakage |
+| 10 | A tennis language assistant | Attention, language models, and grounding |
 
-## Run locally
+The [full curriculum](docs/curriculum.md) lists the 71 questions behind these chapters. Later extensions could cover Naive Bayes, SVM, trees and ensembles, clustering, neural networks, generative models, and reinforcement learning.
 
-The site is static: no install or build step. From the repository root, with Python 3:
+## Are these real predictions?
+
+No. The matches and simulations are made up for teaching, and there is no trained model behind them. The one exception is a French Open scorecard used as a discussion prompt, which the site labels as not independently verified.
+
+This is an independent fan project. It isn't affiliated with or endorsed by any player.
+
+## Run it yourself
+
+The site is plain HTML, CSS, and JavaScript with no build step. With Python 3, from the repository root:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
 ```
 
-Then open http://localhost:8000. Serve it over HTTP rather than opening the file directly, because it uses JavaScript modules.
+Then open http://localhost:8000. Opening the HTML file directly won't work, because the site uses JavaScript modules.
 
-Run the tests with Node.js:
+To run the tests, you need Node.js:
 
 ```bash
 cd site && npm test
@@ -42,82 +70,13 @@ cd site && npm test
 
 | Path | Contents |
 |---|---|
-| `site/dist/` | The website source: HTML, CSS, JavaScript, and images. Edit these files directly; they are not build output. |
+| `site/dist/` | The website source. Edit these files directly; they are not build output. |
 | `site/dist/model.js` | Simulation, feature availability, and log loss, separate from the UI |
 | `site/test.mjs` | Tests for `model.js` |
-| `content/`, `docs/` | Chapter 1 text and the curriculum. The website does not load these files, so update both when the content changes. |
+| [`content/chapter-01.md`](content/chapter-01.md) | The written version of Chapter 1 |
+| [`docs/curriculum.md`](docs/curriculum.md) | Questions and experiments for all ten chapters |
+| [`docs/project-notes.md`](docs/project-notes.md) | Design goals, release checklist, and data rules |
 
-## GitHub Pages
+The website doesn't load the files in `content/` or `docs/`, so update both when a lesson changes. The chapter list above also appears in `site/dist/app.js`.
 
-The target address is https://zhuoxichen09.github.io/rally-ml/. To enable deployment, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**.
-
-Pull requests to `main` run the tests only. Pushes to `main` and manual runs of the **GitHub Pages** workflow from `main` run the tests first. If they pass, the workflow publishes the contents of `site/dist/` unchanged, with no build step.
-
-## Experience we are building
-
-An English-language, question-led learning website. Each lesson follows:
-
-1. A tennis situation.
-2. An initial judgment.
-3. An interactive experiment.
-4. An explanation of the result.
-5. Optional mathematics.
-6. Assumptions and limitations.
-7. Reflection questions.
-8. A bridge to the next lesson.
-
-### Opening scene
-
-A clay court at dusk: forest-green surroundings, terracotta court, warm cream text, tennis-ball yellow accents. Two original miniature pixel-style characters represent Djokovic and Fonseca. The reader chooses who to back before seeing data. That choice is a fan preference, not a trained forecast.
-
-Characters should use original designs and unbranded clothing, with names presented as text. Do not copy photographs, tournament graphics, sponsor logos, or existing game sprites. Pixel style is not itself a grant of rights. This is an independent educational project, not affiliated with or endorsed by the players.
-
-### First interactions
-
-- **Pick your player:** select Djokovic or Fonseca; change the choice at any time.
-- **Choose the question:** compare serve-speed regression, winner classification, and win-probability estimation.
-- **Freeze the clock:** inspect which features exist before the match, after set one, and after completion.
-- **Probability is not a promise:** seeded synthetic outcomes illustrate uncertainty; no manufactured current odds.
-- **Under the math:** expandable derivations and definitions.
-
-Animation should communicate a change: feature availability, outcome accumulation, fitted curves, or shrinking coefficients. Respect reduced-motion preferences; provide pause/reset, keyboard operation, and tap alternatives to dragging.
-
-## Implementation
-
-Plain HTML, CSS, and JavaScript modules, with no package dependencies. Fonts (DM Sans and Libre Caslon Display) load from Google Fonts. Python notebooks for reproducible deeper experiments remain a proposal.
-
-First release needs no accounts, backend, live tennis feed, or paid API. Keep calculations separate from UI components. A seed must reproduce simulations, and controls must never silently modify claimed historical player data.
-
-## First release acceptance criteria
-
-- [x] Implement the introduction and Chapter 1.
-- [x] Create original miniature player figures and court background.
-- [x] Make prediction timing and data leakage observable through interaction.
-- [x] Include reproducible synthetic probability simulation.
-- [x] Verify numerical behavior and show assumptions beside results.
-- [ ] Test keyboard, mobile layout, and reduced-motion behavior.
-- [x] Document local setup and reproducibility.
-- [ ] Publish only when a working build is ready; maintain truthful implementation status.
-
-## Roadmap
-
-1. Define the prediction problem.
-2. Fitting and generalization.
-3. Losses and likelihood.
-4. Bias, variance, and noise.
-5. Ridge, Lasso, and Elastic Net.
-6. Logistic regression.
-7. Probability evaluation and calibration.
-8. Decisions under uncertainty.
-9. Honest validation.
-10. A grounded tennis language assistant.
-
-Later extensions: Naive Bayes, SVM, trees and ensembles, clustering, neural networks, generative models, and reinforcement learning.
-
-## Relationship to DEUCE
-
-Rally ML explains the concepts through teaching experiments. DEUCE is a separate applied tennis modeling project. Do not copy its data or claim its metrics as results of this repository.
-
-## Data and attribution
-
-The Djokovic–Fonseca setup is hypothetical, not a scheduled-match claim. All teaching numbers are synthetic unless a source and permitted usage are documented. Player names provide narrative context, not evidence for current form or calibrated probabilities.
+Pull requests run the tests. Every push to `main` runs them again and, if they pass, publishes `site/dist/` to GitHub Pages.
