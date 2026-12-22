@@ -17,10 +17,36 @@ My roommate backs Novak Djokovic. I prefer João Fonseca. Their hypothetical mat
 
 ## Status
 
-Content and design foundation. No deployed website, trained matchup model, player sprites, or implemented interactive experiments yet. Any future numerical examples must be labeled as simulated or sourced.
+Chapter 1 is a working interactive website, in [`site/`](site/). It includes a choice of eight players, a three-match forecast challenge, a prediction-time slider, and a seeded 100-match simulator. Chapters 2–10 are planned.
+
+There is no trained matchup model. The forecasts and simulations are synthetic. The one exception to synthetic numbers is a French Open scorecard shown as a discussion prompt, which the site labels as not independently verified. Any future numerical examples must be labeled as simulated or sourced.
 
 - [Chapter 1: Before the First Serve](content/chapter-01.md)
 - [Full question-to-concept map](docs/curriculum.md)
+
+## Run locally
+
+The site is static: no install or build step. From the repository root, with Python 3:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
+```
+
+Then open http://localhost:8000. Serve it over HTTP rather than opening the file directly, because it uses JavaScript modules.
+
+Run the tests with Node.js:
+
+```bash
+cd site && npm test
+```
+
+| Path | Contents |
+|---|---|
+| `site/dist/` | The website source: HTML, CSS, JavaScript, and images. Edit these files directly; they are not build output. |
+| `site/dist/model.js` | Simulation, feature availability, and log loss, separate from the UI |
+| `site/test.mjs` | Tests for `model.js` |
+| `site/.openai/hosting.json` | ChatGPT Sites hosting configuration; not needed locally |
+| `content/`, `docs/` | Chapter 1 text and the curriculum. The website does not load these files, so update both when the content changes. |
 
 ## Experience we are building
 
@@ -51,21 +77,21 @@ Characters should use original designs and unbranded clothing, with names presen
 
 Animation should communicate a change: feature availability, outcome accumulation, fitted curves, or shrinking coefficients. Respect reduced-motion preferences; provide pause/reset, keyboard operation, and tap alternatives to dragging.
 
-## Proposed implementation
+## Implementation
 
-React + TypeScript + Vite for the client; Markdown/MDX for English lessons; SVG for diagrams; KaTeX for equations; Python notebooks for reproducible deeper experiments. This is an architecture proposal, not an installed scaffold.
+Plain HTML, CSS, and JavaScript modules, with no package dependencies. Fonts (DM Sans and Libre Caslon Display) load from Google Fonts. Python notebooks for reproducible deeper experiments remain a proposal.
 
 First release needs no accounts, backend, live tennis feed, or paid API. Keep calculations separate from UI components. A seed must reproduce simulations, and controls must never silently modify claimed historical player data.
 
 ## First release acceptance criteria
 
-- [ ] Implement the introduction and Chapter 1.
-- [ ] Create original miniature player figures and court background.
-- [ ] Make prediction timing and data leakage observable through interaction.
-- [ ] Include reproducible synthetic probability simulation.
-- [ ] Verify numerical behavior and show assumptions beside results.
+- [x] Implement the introduction and Chapter 1.
+- [x] Create original miniature player figures and court background.
+- [x] Make prediction timing and data leakage observable through interaction.
+- [x] Include reproducible synthetic probability simulation.
+- [x] Verify numerical behavior and show assumptions beside results.
 - [ ] Test keyboard, mobile layout, and reduced-motion behavior.
-- [ ] Document local setup and reproducibility.
+- [x] Document local setup and reproducibility.
 - [ ] Publish only when a working build is ready; maintain truthful implementation status.
 
 ## Roadmap
