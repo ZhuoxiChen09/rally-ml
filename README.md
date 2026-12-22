@@ -45,8 +45,13 @@ cd site && npm test
 | `site/dist/` | The website source: HTML, CSS, JavaScript, and images. Edit these files directly; they are not build output. |
 | `site/dist/model.js` | Simulation, feature availability, and log loss, separate from the UI |
 | `site/test.mjs` | Tests for `model.js` |
-| `site/.openai/hosting.json` | ChatGPT Sites hosting configuration; not needed locally |
 | `content/`, `docs/` | Chapter 1 text and the curriculum. The website does not load these files, so update both when the content changes. |
+
+## GitHub Pages
+
+The target address is https://zhuoxichen09.github.io/rally-ml/. To enable deployment, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**.
+
+Pull requests to `main` run the tests only. Pushes to `main` and manual runs of the **GitHub Pages** workflow from `main` run the tests first. If they pass, the workflow publishes the contents of `site/dist/` unchanged, with no build step.
 
 ## Experience we are building
 
